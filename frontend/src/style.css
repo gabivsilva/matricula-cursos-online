@@ -1,0 +1,17 @@
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+
+  background: linear-gradient(
+    180deg,
+    #a9c6d8 0%,
+    #b9d7dc 35%,
+    #aff0db 100%
+  );
+}
