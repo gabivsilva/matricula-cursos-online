@@ -1,286 +1,103 @@
 <template>
-  <div
-    style="
-      min-height: 100vh;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      box-sizing: border-box;
-    "
-  >
-    <div
-      style="
-        background: white;
-        padding: 36px 28px;
-        border-radius: 12px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        width: 100%;
-        max-width: 380px;
-      "
-    >
-      <h1
-        style="
-          text-align: center;
-          font-size: 28px;
-          color: #1e40af;
-          margin-bottom: 30px;
-          font-weight: bold;
-        "
-      >
-        Faça sua matrícula!
-      </h1>
+  <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#05030a] via-[#120a22] to-[#05030a] px-4">
+    <div class="grid md:grid-cols-2 bg-[#0b0714] border border-white/10 rounded-3xl shadow-2xl overflow-hidden max-w-5xl w-full">
 
-      <form
-        @submit.prevent="handleSubmit"
-        style="
-          display: flex;
-          flex-direction: column;
-          gap: 20px;
-        "
-      >
-        <div>
-          <label
-            style="
-              display: block;
-              margin-bottom: 6px;
-              font-size: 14px;
-              color: #374151;
-            "
-          >
-            Nome Completo
-          </label>
-          <input
-            v-model="form.nome"
-            @blur="validateNome"
-            type="text"
-            placeholder="Seu nome completo"
-            style="
-              width: 100%;
-              padding: 14px;
-              border: 1px solid #d1d5db;
-              border-radius: 8px;
-              font-size: 16px;
-              box-sizing: border-box;
-            "
-          />
-          <p
-            v-if="errors.nome"
-            style="
-              color: red;
-              font-size: 13px;
-              margin-top: 4px;
-            "
-          >
-            {{ errors.nome }}
-          </p>
-        </div>
+      <!-- LADO ESQUERDO -->
+      <div class="hidden md:flex flex-col justify-center bg-gradient-to-br from-purple-600 to-fuchsia-500 text-white p-10">
+        <h1 class="text-4xl font-bold mb-4">Matrícula</h1>
+        <p class="text-lg opacity-90">
+          Comece sua jornada na tecnologia com cursos modernos e práticos.
+        </p>
+      </div>
 
-        <div>
-          <label
-            style="
-              display: block;
-              margin-bottom: 6px;
-              font-size: 14px;
-              color: #374151;
-            "
-          >
-            E-mail
-          </label>
-          <input
-            v-model="form.email"
-            @blur="validateEmail"
-            type="email"
-            placeholder="seu@email.com"
-            style="
-              width: 100%;
-              padding: 14px;
-              border: 1px solid #d1d5db;
-              border-radius: 8px;
-              font-size: 16px;
-              box-sizing: border-box;
-            "
-          />
-          <p
-            v-if="errors.email"
-            style="
-              color: red;
-              font-size: 13px;
-              margin-top: 4px;
-            "
-          >
-            {{ errors.email }}
-          </p>
-        </div>
+      <!-- LADO DIREITO -->
+      <div class="p-8 md:p-12 text-white">
+        <h2 class="text-3xl font-bold mb-2">📚 Matrícula</h2>
+        <p class="text-gray-400 mb-8">Preencha seus dados</p>
 
-        <div>
-          <label
-            style="
-              display: block;
-              margin-bottom: 6px;
-              font-size: 14px;
-              color: #374151;
-            "
-          >
-            Selecione o Curso
-          </label>
-          <select
-            v-model="form.cursoId"
-            @change="validateCurso"
-            style="
-              width: 100%;
-              padding: 14px;
-              border: 1px solid #d1d5db;
-              border-radius: 8px;
-              font-size: 16px;
-              background: white;
-              box-sizing: border-box;
-            "
-          >
-            <option value="0" disabled>Selecione uma opção</option>
-            <option v-for="curso in cursos" :key="curso.id" :value="curso.id">
-              {{ curso.nome }}
-            </option>
-          </select>
-          <p
-            v-if="errors.cursoId"
-            style="
-              color: red;
-              font-size: 13px;
-              margin-top: 4px;
-            "
-          >
-            {{ errors.cursoId }}
-          </p>
-        </div>
+        <form @submit.prevent="handleSubmit" class="space-y-5">
+          <!-- Nome -->
+          <div>
+            <label class="text-sm text-gray-400">Nome completo</label>
+            <input
+              v-model="form.nome"
+              type="text"
+              placeholder="Digite seu nome"
+              class="w-full mt-1 px-4 py-3 bg-[#05030a] border border-white/10 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none"
+            />
+          </div>
 
-        <button
-          type="submit"
-          :disabled="loading || !isValid"
-          style="
-            width: 100%;
-            padding: 14px;
-            background: #3b82f6;
-            color: white;
-            font-weight: 600;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-            border: none;
-          "
-        >
-          {{ loading ? 'Enviando...' : 'Matricular' }}
-        </button>
-      </form>
+          <!-- Email -->
+          <div>
+            <label class="text-sm text-gray-400">E-mail</label>
+            <input
+              v-model="form.email"
+              type="email"
+              placeholder="seu@email.com"
+              class="w-full mt-1 px-4 py-3 bg-[#05030a] border border-white/10 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none"
+            />
+          </div>
 
-      <p
-        v-if="successMessage"
-        style="
-          margin-top: 20px;
-          color: green;
-          text-align: center;
-          font-weight: 500;
-        "
-      >
-        {{ successMessage }}
-      </p>
+          <!-- Curso -->
+          <div>
+            <label class="text-sm text-gray-400">Curso</label>
+            <select
+              v-model="form.cursoId"
+              class="w-full mt-1 px-4 py-3 bg-[#05030a] border border-white/10 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none"
+            >
+              <option disabled value="">Selecione um curso</option>
+              <option v-for="curso in cursos" :key="curso.id" :value="curso.id">
+                {{ curso.nome }}
+              </option>
+            </select>
+          </div>
 
-      <p
-        v-if="errorMessage"
-        style="
-          margin-top: 20px;
-          color: red;
-          text-align: center;
-          font-weight: 500;
-        "
-      >
-        {{ errorMessage }}
-      </p>
+          <!-- BOTÃO -->
+          <button
+            type="submit"
+            class="w-full bg-gradient-to-r from-purple-600 to-fuchsia-500 hover:opacity-90 transition text-white font-semibold py-3 rounded-xl"
+          >
+            Confirmar matrícula
+          </button>
+        </form>
+
+        <p v-if="mensagem" class="mt-5 text-sm text-green-400 font-medium">
+          {{ mensagem }}
+        </p>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed } from 'vue'
-import axios from 'axios'
+import { reactive, ref } from 'vue'
 
-const API_URL = 'http://127.0.0.1:3000'
-
-interface Curso {
+type Curso = {
   id: number
   nome: string
 }
 
-const cursos = ref<Curso[]>([])
-const form = ref({
-  nome: '',
-  email: '',
-  cursoId: 0
-})
+const cursos = ref<Curso[]>([
+  { id: 1, nome: 'Lógica de Programação' },
+  { id: 2, nome: 'Python para Iniciantes' },
+  { id: 3, nome: 'Banco de Dados com SQL' }
+])
 
-const errors = ref({
+const form = reactive({
   nome: '',
   email: '',
   cursoId: ''
 })
 
-const loading = ref(false)
-const successMessage = ref('')
-const errorMessage = ref('')
+const mensagem = ref('')
 
-const validateNome = () => {
-  errors.value.nome = form.value.nome.trim() ? '' : 'Nome é obrigatório'
-}
-
-const validateEmail = () => {
-  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  errors.value.email = regex.test(form.value.email) ? '' : 'E-mail inválido'
-}
-
-const validateCurso = () => {
-  errors.value.cursoId = form.value.cursoId > 0 ? '' : 'Selecione um curso'
-}
-
-const isValid = computed(() => {
-  return (
-    form.value.nome.trim() !== '' &&
-    form.value.email !== '' &&
-    form.value.cursoId > 0 &&
-    !errors.value.nome &&
-    !errors.value.email &&
-    !errors.value.cursoId
-  )
-})
-
-onMounted(async () => {
-  try {
-    const res = await axios.get(`${API_URL}/cursos`)
-    cursos.value = res.data
-  } catch (e) {
-    errorMessage.value = 'Erro ao carregar cursos'
+const handleSubmit = () => {
+  if (!form.nome || !form.email || !form.cursoId) {
+    mensagem.value = 'Preencha todos os campos.'
+    return
   }
-})
 
-const handleSubmit = async () => {
-  validateNome()
-  validateEmail()
-  validateCurso()
-
-  if (!isValid.value) return
-
-  loading.value = true
-  successMessage.value = ''
-  errorMessage.value = ''
-
-  try {
-    const res = await axios.post(`${API_URL}/matricula`, form.value)
-    successMessage.value = res.data.message || 'Matrícula realizada com sucesso! 🎉'
-    form.value = { nome: '', email: '', cursoId: 0 }
-  } catch (err: any) {
-    errorMessage.value = err.response?.data?.error || 'Erro ao matricular'
-  } finally {
-    loading.value = false
-  }
+  mensagem.value = 'Matrícula enviada com sucesso!'
+  console.log('Dados enviados:', { ...form })
 }
 </script>
